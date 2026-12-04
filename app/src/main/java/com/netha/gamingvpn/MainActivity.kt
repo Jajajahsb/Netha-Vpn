@@ -28,7 +28,7 @@ class MainActivity : Activity() {
     private lateinit var profileText: TextView
     private lateinit var profileHint: TextView
     private lateinit var connect: Button
-    private lateinit var import: Button
+    private lateinit var importButton: Button
     private lateinit var received: TextView
     private lateinit var sent: TextView
     private lateinit var trafficHint: TextView
@@ -99,9 +99,9 @@ class MainActivity : Activity() {
         profile.addView(profileText, margin(0, 0, 0, 4))
         profileHint = text("Choose a .conf file from your device.", 12f, MUTED, false)
         profile.addView(profileHint, margin(0, 0, 0, 14))
-        import = button("IMPORT WIREGUARD CONFIG", 0xFF222A3A.toInt(), PURPLE)
-        profile.addView(import, LinearLayout.LayoutParams(-1, dp(48)))
-        import.setOnClickListener { pickConfig() }
+        importButton = button("IMPORT WIREGUARD CONFIG", 0xFF222A3A.toInt(), PURPLE)
+        profile.addView(importButton, LinearLayout.LayoutParams(-1, dp(48)))
+        importButton.setOnClickListener { pickConfig() }
         val remove = text("REMOVE SAVED PROFILE", 11f, RED, true).apply {
             gravity = Gravity.CENTER
             setPadding(dp(8), dp(12), dp(8), dp(8))
@@ -293,7 +293,7 @@ class MainActivity : Activity() {
         connect.setTextColor(if (connected) GREEN else WHITE)
         profileText.text = if (profile) getSharedPreferences("vpn", MODE_PRIVATE).getString("profile", "WireGuard profile") else "No profile imported"
         profileHint.text = if (profile) "Encrypted profile saved on this device." else "Choose a .conf file from your device."
-        import.text = if (profile) "REPLACE CONFIGURATION" else "IMPORT WIREGUARD CONFIG"
+        importButton.text = if (profile) "REPLACE CONFIGURATION" else "IMPORT WIREGUARD CONFIG"
         if (connected) updateTraffic() else {
             received.text = "—"; sent.text = "—"
             trafficHint.text = "Connect the tunnel to view transfer counters."
@@ -326,9 +326,9 @@ class MainActivity : Activity() {
         busy = value
         if (status != null && ::stateText.isInitialized) stateText.text = status
         if (::connect.isInitialized) {
-            connect.isEnabled = !value; import.isEnabled = !value
+            connect.isEnabled = !value; importButton.isEnabled = !value
             connect.alpha = if (value) .6f else 1f
-            import.alpha = if (value) .6f else 1f
+            importButton.alpha = if (value) .6f else 1f
             if (!value) refresh()
         }
     }
