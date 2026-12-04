@@ -68,7 +68,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(20), dp(24), dp(20), dp(28))
         }
-        scroll.addView(root, ScrollView.LayoutParams(-1, -2))
+        scroll.addView(root, ViewGroup.LayoutParams(-1, -2))
 
         val brand = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val mark = text("N", 23f, WHITE, true).apply {
